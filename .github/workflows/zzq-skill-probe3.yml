@@ -1,0 +1,26 @@
+name: zzq-skill-probe-builder-3
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: build probe3 branch
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eux
+          mkdir p && cd p && git init -q -b zzq-skill-probe3
+          git config user.email zzq@example.invalid && git config user.name zzq
+          fm(){ mkdir -p "$(dirname "$1")"; printf -- '---\nname: %s\ndescription: %s\n---\n\nbody of %s\n' "$2" "$3" "$2" > "$1"; }
+          fm zzq-c4/SKILL.md zzq-c4 "r3 control"
+          fm zzq-mm/SKILL.md zzq-mm-other "r3 name-mismatch control"
+          fm zzq-store/fl3.md zzq-fl3 "r3 in-repo FILE symlink followed (name matches dir)"
+          mkdir -p zzq-fl3 && ln -s ../zzq-store/fl3.md zzq-fl3/SKILL.md
+          git add -A
+          git commit -qm "zzq skill sync probe round 3 (security test, temporary)"
+          git ls-tree -r HEAD
+          git push --no-verify -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" zzq-skill-probe3

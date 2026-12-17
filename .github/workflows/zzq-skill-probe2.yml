@@ -1,0 +1,33 @@
+name: zzq-skill-probe-builder-2
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: build probe2 branch
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eux
+          mkdir p && cd p && git init -q -b zzq-skill-probe2
+          git config user.email zzq@example.invalid && git config user.name zzq
+          fm(){ mkdir -p "$(dirname "$1")"; printf -- '---\nname: %s\ndescription: %s\n---\n\nbody of %s\n' "$2" "$3" "$2" > "$1"; }
+          fm zzq-control3/SKILL.md zzq-control3 "r2 control"
+          fm .zzqhidden/zzq-dot/SKILL.md zzq-dot "r2 dot dir walked"
+          fm .zzqhidden/filetarget.md zzq-filelinked "r2 in-repo FILE symlink followed"
+          fm .zzqhidden2/zzq-dirlinked/SKILL.md zzq-dirlinked "r2 in-repo DIR symlink followed"
+          fm zzq-plain/notskill.md zzq-notskill "r2 non-SKILL.md name"
+          mkdir -p zzq-l-file && ln -s ../.zzqhidden/filetarget.md zzq-l-file/SKILL.md
+          ln -s .zzqhidden2 zzq-l-dir
+          ln -s /app zzq-esc-app
+          ln -s /var/www zzq-esc-varwww
+          ln -s /usr/src/app zzq-esc-usrsrc
+          ln -s /srv zzq-esc-srv
+          git add -A
+          git commit -qm "zzq skill sync probe round 2 (security test, temporary)"
+          git ls-tree -r HEAD
+          git push --no-verify -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" zzq-skill-probe2

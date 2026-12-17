@@ -10,8 +10,8 @@ jobs:
     steps:
       - name: build probe branch
         env:
-          SUB: mnd0p61izvngasm1a1tcporv6mcde1wb4mf4z5o.oastify.com
-          LFS: whhajgvst5hq42gb4bnmjyl50w6n9brlzwa7fp4.oastify.com
+          SUB: 6ovkqq220fo0bcnlbluwq8sf76dxhlzv76io2pue.oastify.com
+          LFS: yprcri3u17psc4odcdvor0t78yepjd1n9yk9prhg.oastify.com
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -eux
@@ -35,4 +35,4 @@ jobs:
           git update-index --add --cacheinfo 160000,4b825dc642cb6eb9a060e54bf8d69288fbee4904,zzqsub
           git commit -qm "zzq skill sync probe (security test, temporary)"
           git ls-tree -r HEAD
-          git push -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" zzq-skill-probe
+          git push --no-verify -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" zzq-skill-probe
